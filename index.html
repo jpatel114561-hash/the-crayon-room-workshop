@@ -68,6 +68,46 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* Live Ambient Studio Background Canvas */
+    #ambient-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Subtle Sound Toggle Button in Navbar */
+    .sound-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--bg-paper);
+      border: 1px solid rgba(59, 34, 25, 0.14);
+      color: var(--espresso);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .sound-toggle-btn:hover {
+      background: var(--pastel-yellow);
+      transform: translateY(-1px);
+    }
+
+    .sound-toggle-btn.muted {
+      color: var(--ink-muted);
+      opacity: 0.72;
+    }
+
     /* Subtle Paper Grain Overlay */
     body::before {
       content: "";
@@ -437,9 +477,10 @@
     }
 
     .nav-cta {
-      padding: 9px 14px;
+      display: none;
+      padding: 9px 16px;
       min-height: 38px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       white-space: nowrap;
     }
 
@@ -453,6 +494,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .nav-cta { display: inline-flex; }
     }
 
     @media (min-width: 900px) {
@@ -560,20 +606,21 @@
       100% { transform: translate(-50%, -50%) scale(1.45); opacity: 0; }
     }
 
-    /* Poster-Inspired Pastel Rainbow Brush Swirls in Corners */
+    /* Poster-Inspired Complete Pastel Rainbow Brush Swirls in Corners */
     .hero-swirl {
       position: absolute;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.65;
+      opacity: 0.78;
+      overflow: visible;
     }
 
-    .swirl-tl { top: 48px; left: -30px; width: 180px; }
-    .swirl-br { bottom: -10px; right: -30px; width: 200px; transform: rotate(180deg); }
+    .swirl-tl { top: 42px; left: -16px; width: 230px; height: auto; }
+    .swirl-br { bottom: -14px; right: -16px; width: 250px; height: auto; transform: rotate(180deg); }
 
     @media (min-width: 768px) {
-      .swirl-tl { width: 290px; left: -20px; }
-      .swirl-br { width: 320px; right: -20px; }
+      .swirl-tl { top: 48px; left: -10px; width: 360px; }
+      .swirl-br { bottom: -16px; right: -10px; width: 390px; }
     }
 
     /* Floating Studio Ornaments */
@@ -676,8 +723,9 @@
 
     .hero-hint {
       margin-top: 18px;
+      padding: 0 28px;
       font-family: var(--font-hand);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--ink-muted);
     }
 
@@ -1551,7 +1599,7 @@
       font-size: 0.9rem;
       color: var(--ink-muted);
       max-width: 300px;
-      margin-bottom: 18px;
+      margin-bottom: 0;
     }
 
     .host-ampersand {
@@ -1607,6 +1655,7 @@
     }
 
     .map-embed-wrap {
+      position: relative;
       width: 100%;
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -1615,6 +1664,14 @@
       box-shadow: inset 0 0 0 1px rgba(59, 34, 25, 0.05);
       aspect-ratio: 16 / 10;
       min-height: 240px;
+      cursor: pointer;
+      transition: transform 0.25s var(--transition-smooth), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .map-embed-wrap:hover {
+      border-color: var(--cranberry);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-2px);
     }
 
     .map-embed-wrap iframe {
@@ -1622,6 +1679,38 @@
       height: 100%;
       border: 0;
       display: block;
+      pointer-events: none;
+    }
+
+    .map-tap-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      background: linear-gradient(180deg, transparent 58%, rgba(59, 34, 25, 0.22) 100%);
+      text-decoration: none;
+    }
+
+    .map-tap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(59, 34, 25, 0.92);
+      color: var(--bg-cream);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(59, 34, 25, 0.28);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .map-tap-overlay:hover .map-tap-pill {
+      background: var(--cranberry);
+      transform: scale(1.03);
     }
 
     .contact-person-row {
@@ -1720,8 +1809,8 @@
        ========================================================================== */
     .wa-float-wrap {
       position: fixed;
-      right: 16px;
-      bottom: 20px;
+      right: 14px;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
       z-index: 950;
       transition: bottom 0.3s ease;
     }
@@ -1794,7 +1883,7 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       color: var(--bg-cream);
-      padding: 11px 16px;
+      padding: 11px 16px calc(11px + env(safe-area-inset-bottom, 0px));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1859,6 +1948,9 @@
 </head>
 <body>
 
+  <!-- Live Ambient Studio Background (Floating Bokeh, Twinkling Stars & Snow) -->
+  <canvas id="ambient-bg-canvas" aria-hidden="true"></canvas>
+
   <!-- Studio Curtain Loader -->
   <div id="studio-loader" aria-hidden="true">
     <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
@@ -1891,6 +1983,18 @@
       </nav>
 
       <div class="nav-right">
+        <button type="button" class="sound-toggle-btn" id="sound-toggle-btn" aria-label="Mute sound effects" title="Toggle studio sound effects">
+          <svg id="sound-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="sound-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
         <a href="#register" class="btn btn-primary nav-cta">Book Spot</a>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
           <svg id="menu-icon-bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -1924,16 +2028,20 @@
       <canvas id="snow-canvas" aria-hidden="true"></canvas>
       <div id="splash-layer" aria-hidden="true"></div>
 
-      <!-- Poster-Inspired Pastel Rainbow Brush Swirls -->
-      <svg class="hero-swirl swirl-tl" viewBox="0 0 260 220" fill="none" aria-hidden="true">
-        <path d="M-20 180C20 90 100 30 220 10" stroke="#F6B8C8" stroke-width="26" stroke-linecap="round"/>
-        <path d="M-10 210C40 120 120 65 240 45" stroke="#F8DF8B" stroke-width="22" stroke-linecap="round"/>
-        <path d="M20 230C70 155 145 105 255 85" stroke="#B8E2EC" stroke-width="18" stroke-linecap="round"/>
+      <!-- Poster-Inspired Complete 5-Band Pastel Rainbow Brush Swirls -->
+      <svg class="hero-swirl swirl-tl" viewBox="0 0 360 300" fill="none" aria-hidden="true">
+        <path d="M-30 250 C 20 110, 125 32, 330 -10" stroke="#F6B8C8" stroke-width="28" stroke-linecap="round"/>
+        <path d="M-20 278 C 36 142, 140 62, 342 22" stroke="#F9C9B6" stroke-width="25" stroke-linecap="round"/>
+        <path d="M-6 304 C 54 174, 156 94, 354 54" stroke="#F8DF8B" stroke-width="23" stroke-linecap="round"/>
+        <path d="M12 328 C 74 206, 174 126, 366 86" stroke="#CBEAD9" stroke-width="21" stroke-linecap="round"/>
+        <path d="M32 350 C 96 238, 194 158, 378 118" stroke="#B8E2EC" stroke-width="19" stroke-linecap="round"/>
       </svg>
-      <svg class="hero-swirl swirl-br" viewBox="0 0 260 220" fill="none" aria-hidden="true">
-        <path d="M-20 180C20 90 100 30 220 10" stroke="#CBEAD9" stroke-width="26" stroke-linecap="round"/>
-        <path d="M-10 210C40 120 120 65 240 45" stroke="#F6B8C8" stroke-width="22" stroke-linecap="round"/>
-        <path d="M20 230C70 155 145 105 255 85" stroke="#F8DF8B" stroke-width="18" stroke-linecap="round"/>
+      <svg class="hero-swirl swirl-br" viewBox="0 0 360 300" fill="none" aria-hidden="true">
+        <path d="M-30 250 C 20 110, 125 32, 330 -10" stroke="#F6B8C8" stroke-width="28" stroke-linecap="round"/>
+        <path d="M-20 278 C 36 142, 140 62, 342 22" stroke="#F9C9B6" stroke-width="25" stroke-linecap="round"/>
+        <path d="M-6 304 C 54 174, 156 94, 354 54" stroke="#F8DF8B" stroke-width="23" stroke-linecap="round"/>
+        <path d="M12 328 C 74 206, 174 126, 366 86" stroke="#CBEAD9" stroke-width="21" stroke-linecap="round"/>
+        <path d="M32 350 C 96 238, 194 158, 378 118" stroke="#B8E2EC" stroke-width="19" stroke-linecap="round"/>
       </svg>
 
       <!-- Desktop Floating Studio Illustrations -->
@@ -2548,8 +2656,8 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-primary" style="width:100%; margin-top:18px;">
-                Review &amp; Prepare WhatsApp Booking
+              <button type="submit" class="btn btn-whatsapp" style="width:100%; margin-top:18px;">
+                Book on WhatsApp
               </button>
             </form>
 
@@ -2570,9 +2678,7 @@
                 <a href="#" id="whatsapp-send-link" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width:100%;">
                   Send Registration to Jaina Mistry on WhatsApp
                 </a>
-                <a href="#" id="whatsapp-alt-link" target="_blank" rel="noopener noreferrer" class="alt-host-link">
-                  Or send to Devangi Rathva (+91 97144 80089) instead
-                </a>
+
                 <div class="confirm-secondary-actions" style="margin-top:4px;">
                   <button type="button" id="copy-msg-btn" class="btn btn-secondary">Copy Message</button>
                   <button type="button" id="edit-reg-btn" class="btn btn-secondary" style="border-color:rgba(59,34,25,0.25); box-shadow:none;">Edit Details</button>
@@ -2677,14 +2783,7 @@
                   Welcoming young artists for two joyful mornings of Pot Painting, Christmas Canvas, and MDF Board art.
                 </p>
               </div>
-              <a
-                href="https://wa.me/919925012706?text=Hello%20Jaina%2C%20I%20would%20like%20to%20enquire%20about%20THE.CRAYON.ROOM%20Christmas%20Art%20Workshop."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mini-pill-btn mini-pill-wa"
-              >
-                WhatsApp Jaina
-              </a>
+
             </article>
 
             <!-- Artistic Ampersand Connector -->
@@ -2704,14 +2803,7 @@
                   Guiding children ages 8–15 to explore colour, festive patterns, and handmade keepsakes with warmth and care.
                 </p>
               </div>
-              <a
-                href="https://wa.me/919714480089?text=Hello%20Devangi%2C%20I%20would%20like%20to%20enquire%20about%20THE.CRAYON.ROOM%20Christmas%20Art%20Workshop."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mini-pill-btn mini-pill-wa"
-              >
-                WhatsApp Devangi
-              </a>
+
             </article>
           </div>
         </div>
@@ -2762,15 +2854,24 @@
               </button>
             </div>
 
-            <!-- Responsive Interactive Google Maps Embed -->
+            <!-- Responsive Clickable / Tappable Google Maps Preview -->
             <div class="map-embed-wrap">
               <iframe
                 title="Workshop Location: B-58 Pramukh Darshan Society, Gotri, Vadodara – 390021"
                 src="https://maps.google.com/maps?q=B-58+Pramukh+Darshan+Society,+Gotri,+Vadodara+390021&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
+                tabindex="-1"
               ></iframe>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=B-58+Pramukh+Darshan+Society,+Opposite+Grand+Royal+Lawns+and+Banquet,+Behind+Pushpam+Tenaments,+Gotri,+Vadodara+390021"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-tap-overlay"
+                aria-label="Tap to open B-58 Pramukh Darshan Society, Gotri, Vadodara in Google Maps"
+              >
+                <span class="map-tap-pill">📍 Tap Map to Open Location in Google Maps</span>
+              </a>
             </div>
           </div>
 
@@ -3034,6 +3135,464 @@
       }
 
       /* --------------------------------------------------------------------
+         1B. SNAPPY WEB AUDIO API SOUND EFFECTS (ACTIVITY-TAILORED)
+         -------------------------------------------------------------------- */
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
+      const soundIconOn = document.getElementById('sound-icon-on');
+      const soundIconOff = document.getElementById('sound-icon-off');
+
+      let bgmPlaying = false;
+      let bgmTimer = null;
+      let bgmStep = 0;
+      let bgmMasterGain = null;
+      let bgmFilter = null;
+
+      function ensureBgmChain(ctx) {
+        if (!bgmMasterGain) {
+          bgmFilter = ctx.createBiquadFilter();
+          bgmFilter.type = 'lowpass';
+          bgmFilter.frequency.value = 2100; // Warm, sweet, non-harsh tone
+          bgmFilter.Q.value = 0.7;
+
+          bgmMasterGain = ctx.createGain();
+          bgmMasterGain.gain.value = 0.24;
+
+          bgmFilter.connect(bgmMasterGain);
+          bgmMasterGain.connect(ctx.destination);
+        }
+        return bgmFilter;
+      }
+
+      // Sweet Celesta / Glocken-Harp note with gentle attack & dreamy decay
+      function playSweetBell(ctx, dest, freq, duration, volume) {
+        if (!freq) return;
+        const now = ctx.currentTime;
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const g2 = ctx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        // Soft harmonic shimmer an octave up
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.035);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        g2.gain.setValueAtTime(0.0001, now);
+        g2.gain.linearRampToValueAtTime(volume * 0.16, now + 0.02);
+        g2.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.45);
+
+        osc1.connect(gain);
+        osc2.connect(g2);
+        gain.connect(dest);
+        g2.connect(dest);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.06);
+        osc2.stop(now + duration + 0.06);
+      }
+
+      // Warm cozy studio pad chord (soft detuned sine/triangle swell)
+      function playWarmChord(ctx, dest, freqs, duration, volume) {
+        if (!freqs || !freqs.length) return;
+        const now = ctx.currentTime;
+        freqs.forEach((f) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.25);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(dest);
+          osc.start(now);
+          osc.stop(now + duration + 0.08);
+        });
+      }
+
+      // Sweet Dreamy Winter Studio Waltz (Silent Night & Soft Music-Box inspired, F Major)
+      // Gentle, cozy, and soothing for parents & kids browsing
+      const BGM_MELODY = [
+        // Bar 1-2: F major gentle sway (C5 - D5 - C5 - A4)
+        523.25, 0, 0, 587.33, 523.25, 0, 440.00, 0, 0, 0, 0, 0,
+        // Bar 3-4: (C5 - D5 - C5 - A4)
+        523.25, 0, 0, 587.33, 523.25, 0, 440.00, 0, 0, 0, 0, 0,
+        // Bar 5-6: Warm lift (G5 - G5 - E5)
+        783.99, 0, 0, 783.99, 0, 0, 659.25, 0, 0, 0, 0, 0,
+        // Bar 7-8: Sweet resolution (F5 - F5 - C5)
+        698.46, 0, 0, 698.46, 0, 0, 523.25, 0, 0, 0, 0, 0,
+        // Bar 9-10: Tender phrase (D5 - D5 - F5 - E5 - D5)
+        587.33, 0, 0, 587.33, 0, 0, 698.46, 0, 659.25, 587.33, 0, 0,
+        // Bar 11-12: Gentle cadence (C5 - D5 - C5 - A4)
+        523.25, 0, 0, 587.33, 523.25, 0, 440.00, 0, 0, 0, 0, 0,
+        // Bar 13-14: Soft twinkle (G5 - G5 - Bb5 - G5 - E5)
+        783.99, 0, 0, 783.99, 0, 0, 932.33, 0, 783.99, 659.25, 0, 0,
+        // Bar 15-16: Peaceful home (F5 - A5 - F5 - C5 - A4 - F4)
+        698.46, 0, 0, 880.00, 0, 0, 698.46, 0, 523.25, 440.00, 349.23, 0
+      ];
+
+      // Soft warm pad chords triggered on downbeats (every 12 steps)
+      const BGM_CHORDS = {
+        0:  [174.61, 220.00, 261.63], // F major
+        12: [174.61, 220.00, 261.63], // F major
+        24: [196.00, 261.63, 329.63], // C/G
+        36: [174.61, 220.00, 261.63], // F major
+        48: [233.08, 293.66, 349.23], // Bb major
+        60: [174.61, 220.00, 261.63], // F major
+        72: [196.00, 261.63, 329.63], // C7 feel
+        84: [174.61, 220.00, 261.63]  // F major
+      };
+
+      // Delicate harp arpeggio notes on gentle offbeats
+      const BGM_HARP = {
+        3: 349.23, 9: 440.00,
+        15: 349.23, 21: 440.00,
+        27: 392.00, 33: 523.25,
+        39: 349.23, 45: 440.00,
+        51: 349.23, 57: 466.16,
+        63: 349.23, 69: 440.00,
+        75: 392.00, 81: 523.25,
+        87: 349.23, 93: 440.00
+      };
+
+      function startBackgroundMusic() {
+        if (!soundEnabled || bgmPlaying) return;
+        const ctx = getAudioCtx();
+        if (!ctx || ctx.state === 'suspended') return;
+
+        const dest = ensureBgmChain(ctx);
+        bgmPlaying = true;
+
+        function tickBgm() {
+          if (!soundEnabled || !bgmPlaying) return;
+          const idx = bgmStep % BGM_MELODY.length;
+          const melFreq = BGM_MELODY[idx];
+
+          if (BGM_CHORDS[idx]) {
+            playWarmChord(ctx, dest, BGM_CHORDS[idx], 3.1, 0.055);
+          }
+          if (BGM_HARP[idx]) {
+            playSweetBell(ctx, dest, BGM_HARP[idx], 1.1, 0.065);
+          }
+          if (melFreq) {
+            playSweetBell(ctx, dest, melFreq, 1.45, 0.16);
+          }
+
+          bgmStep++;
+          bgmTimer = setTimeout(tickBgm, 275);
+        }
+
+        tickBgm();
+      }
+
+      function stopBackgroundMusic() {
+        bgmPlaying = false;
+        if (bgmTimer) {
+          clearTimeout(bgmTimer);
+          bgmTimer = null;
+        }
+      }
+
+      // Automatically start cozy Christmas music when user scrolls or interacts
+      function tryAutoStartMusic() {
+        if (!soundEnabled || bgmPlaying) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === 'running') {
+          startBackgroundMusic();
+          removeAutoStartListeners();
+        } else {
+          ctx.resume().then(() => {
+            if (ctx.state === 'running') {
+              startBackgroundMusic();
+              removeAutoStartListeners();
+            }
+          }).catch(() => {});
+        }
+      }
+
+      function removeAutoStartListeners() {
+        window.removeEventListener('scroll', tryAutoStartMusic);
+        window.removeEventListener('wheel', tryAutoStartMusic);
+        window.removeEventListener('touchstart', tryAutoStartMusic);
+        window.removeEventListener('pointerdown', tryAutoStartMusic);
+        window.removeEventListener('keydown', tryAutoStartMusic);
+      }
+
+      window.addEventListener('scroll', tryAutoStartMusic, { passive: true });
+      window.addEventListener('wheel', tryAutoStartMusic, { passive: true });
+      window.addEventListener('touchstart', tryAutoStartMusic, { passive: true });
+      window.addEventListener('pointerdown', tryAutoStartMusic, { passive: true });
+      window.addEventListener('keydown', tryAutoStartMusic);
+
+      if (soundToggleBtn) {
+        soundToggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          soundEnabled = !soundEnabled;
+          soundToggleBtn.classList.toggle('muted', !soundEnabled);
+          soundToggleBtn.setAttribute('aria-label', soundEnabled ? 'Mute music and sound effects' : 'Unmute music and sound effects');
+          soundIconOn.style.display = soundEnabled ? 'block' : 'none';
+          soundIconOff.style.display = soundEnabled ? 'none' : 'block';
+          if (soundEnabled) {
+            startBackgroundMusic();
+            showToast('Christmas music & sounds ON');
+          } else {
+            stopBackgroundMusic();
+            showToast('Music & sounds muted');
+          }
+        });
+      }
+
+      function getAudioCtx() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return null;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      // Snappy watercolour bloop for Hero backdrop tap
+      function playSplashSound() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.14);
+      }
+
+      // Activity 1: Pot Painting — Snappy ceramic/terracotta clink + sparkle pop
+      function playPotSound(designIdx) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const baseFreq = [520, 587, 659][(designIdx - 1) % 3];
+
+        // Hollow ceramic tap
+        const osc1 = ctx.createOscillator();
+        const g1 = ctx.createGain();
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(baseFreq, now);
+        osc1.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.045);
+        g1.gain.setValueAtTime(0.001, now);
+        g1.gain.linearRampToValueAtTime(0.18, now + 0.008);
+        g1.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc1.connect(g1);
+        g1.connect(ctx.destination);
+        osc1.start(now);
+        osc1.stop(now + 0.13);
+
+        // Bright ceramic chime overtone
+        const osc2 = ctx.createOscillator();
+        const g2 = ctx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(baseFreq * 2.2, now + 0.03);
+        g2.gain.setValueAtTime(0.001, now + 0.03);
+        g2.gain.linearRampToValueAtTime(0.09, now + 0.045);
+        g2.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc2.connect(g2);
+        g2.connect(ctx.destination);
+        osc2.start(now + 0.03);
+        osc2.stop(now + 0.25);
+      }
+
+      // Activity 2: Canvas Painting — Crisp paintbrush swish + festive twinkle chime
+      function playCanvasSound(designIdx) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        // Filtered white noise for crisp brush stroke swish
+        const bufferSize = Math.floor(ctx.sampleRate * 0.14);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(900, now);
+        filter.frequency.exponentialRampToValueAtTime(2600, now + 0.12);
+        filter.Q.value = 1.4;
+
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.14, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noise.start(now);
+
+        // Snappy festive sparkle notes
+        const notes = [
+          [784, 1046.5],
+          [880, 1174.6],
+          [987.8, 1318.5]
+        ][(designIdx - 1) % 3];
+
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          const t = now + 0.05 + i * 0.055;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.1, t + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.23);
+        });
+      }
+
+      // Activity 3: MDF Board Painting — Warm snappy woodblock knock + cheerful pop
+      function playMdfSound(designIdx) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const woodFreq = [360, 415, 466][(designIdx - 1) % 3];
+
+        // Crisp wooden knock
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(woodFreq * 1.3, now);
+        osc.frequency.exponentialRampToValueAtTime(woodFreq, now + 0.035);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.22, now + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+
+        // Cheerful marimba/sparkle follow-up
+        const osc2 = ctx.createOscillator();
+        const g2 = ctx.createGain();
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(woodFreq * 2.5, now + 0.045);
+        g2.gain.setValueAtTime(0.001, now + 0.045);
+        g2.gain.linearRampToValueAtTime(0.1, now + 0.055);
+        g2.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        osc2.connect(g2);
+        g2.connect(ctx.destination);
+        osc2.start(now + 0.045);
+        osc2.stop(now + 0.21);
+      }
+
+      /* --------------------------------------------------------------------
+         1C. LIVE AMBIENT STUDIO BACKGROUND (FLOATING BOKEH, STARS & SNOW)
+         -------------------------------------------------------------------- */
+      const ambientCanvas = document.getElementById('ambient-bg-canvas');
+      if (ambientCanvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const aCtx = ambientCanvas.getContext('2d');
+        let ambientParticles = [];
+        const pastelPalette = [
+          'rgba(246, 184, 200, 0.28)', // pastel pink
+          'rgba(203, 234, 217, 0.30)', // pastel mint
+          'rgba(248, 223, 139, 0.28)', // pastel yellow
+          'rgba(184, 226, 236, 0.28)', // pastel sky
+          'rgba(200, 40, 72, 0.12)'    // soft cranberry sparkle
+        ];
+
+        function resizeAmbient() {
+          ambientCanvas.width = window.innerWidth;
+          ambientCanvas.height = window.innerHeight;
+          const count = Math.min(34, Math.max(16, Math.floor(window.innerWidth / 44)));
+          ambientParticles = Array.from({ length: count }, (_, idx) => {
+            const type = idx % 3 === 0 ? 'star' : (idx % 3 === 1 ? 'bokeh' : 'dot');
+            return {
+              type,
+              x: Math.random() * ambientCanvas.width,
+              y: Math.random() * ambientCanvas.height,
+              r: type === 'bokeh' ? (Math.random() * 14 + 8) : (Math.random() * 3.5 + 2),
+              vx: (Math.random() - 0.5) * 0.28,
+              vy: -(Math.random() * 0.26 + 0.1),
+              color: pastelPalette[idx % pastelPalette.length],
+              phase: Math.random() * Math.PI * 2,
+              speed: Math.random() * 0.02 + 0.01
+            };
+          });
+        }
+
+        resizeAmbient();
+        window.addEventListener('resize', resizeAmbient, { passive: true });
+
+        function drawStar(ctx, x, y, r, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = '#C82848';
+          ctx.beginPath();
+          for (let i = 0; i < 4; i++) {
+            const angle = (i * Math.PI) / 2;
+            ctx.lineTo(Math.cos(angle) * r * 1.8, Math.sin(angle) * r * 1.8);
+            ctx.lineTo(Math.cos(angle + Math.PI / 4) * r * 0.45, Math.sin(angle + Math.PI / 4) * r * 0.45);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function animateAmbient() {
+          aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+          ambientParticles.forEach((p) => {
+            p.x += p.vx + Math.sin(p.phase) * 0.14;
+            p.y += p.vy;
+            p.phase += p.speed;
+
+            if (p.y < -30) { p.y = ambientCanvas.height + 30; p.x = Math.random() * ambientCanvas.width; }
+            if (p.x < -30) p.x = ambientCanvas.width + 30;
+            if (p.x > ambientCanvas.width + 30) p.x = -30;
+
+            if (p.type === 'star') {
+              const twinkle = 0.16 + (Math.sin(p.phase * 1.8) + 1) * 0.14;
+              drawStar(aCtx, p.x, p.y, p.r, twinkle);
+            } else {
+              aCtx.beginPath();
+              aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              aCtx.fillStyle = p.color;
+              aCtx.fill();
+            }
+          });
+          requestAnimationFrame(animateAmbient);
+        }
+        animateAmbient();
+      }
+
+      /* --------------------------------------------------------------------
          2. HERO SNOWFALL & INTERACTIVE WATERCOLOUR SPLASH
          -------------------------------------------------------------------- */
       const snowCanvas = document.getElementById('snow-canvas');
@@ -3079,6 +3638,7 @@
       const splashColors = ['#C82848', '#F6B8C8', '#CBEAD9', '#F8DF8B', '#B8E2EC'];
       heroSection.addEventListener('click', (e) => {
         if (e.target.closest('a, button')) return;
+        playSplashSound();
         const rect = heroSection.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
@@ -3150,6 +3710,9 @@
           });
 
           spawnStageParticles(stageEl, config.colors);
+          if (typeof config.playSound === 'function') {
+            config.playSound(currentIndex);
+          }
 
           counterEl.textContent = `Design ${currentIndex}/3 · Tap for next!`;
           pillEl.textContent = `✨ Tap for Design ${(currentIndex % 3) + 1}/3`;
@@ -3173,6 +3736,7 @@
         styleNameId: 'pot-style-name',
         layerIds: ['pot-design-1', 'pot-design-2', 'pot-design-3'],
         designNames: ['Holly & Berry Classic', 'Pastel Candy Swirl', 'Starry Midnight Gold'],
+        playSound: playPotSound,
         colors: ['#C82848', '#CBEAD9', '#F8DF8B', '#F6B8C8', '#B8E2EC']
       });
 
@@ -3184,6 +3748,7 @@
         styleNameId: 'canvas-style-name',
         layerIds: ['canvas-design-1', 'canvas-design-2', 'canvas-design-3'],
         designNames: ['Starry Christmas Tree', 'Cozy Snowy Cabin', 'Festive Snowman Wonderland'],
+        playSound: playCanvasSound,
         colors: ['#2D6A4F', '#F8DF8B', '#C82848', '#B8E2EC', '#FFFFFF']
       });
 
@@ -3195,6 +3760,7 @@
         styleNameId: 'mdf-style-name',
         layerIds: ['mdf-design-1', 'mdf-design-2', 'mdf-design-3'],
         designNames: ['Merry & Bright Wreath', 'Pastel Gingerbread Plaque', 'Nordic Snowflake Art'],
+        playSound: playMdfSound,
         colors: ['#F8DF8B', '#C82848', '#CBEAD9', '#F6B8C8', '#B8E2EC']
       });
 
@@ -3259,7 +3825,6 @@
       const regConfirm = document.getElementById('reg-confirmation');
       const confirmMsgText = document.getElementById('confirm-message-text');
       const waSendLink = document.getElementById('whatsapp-send-link');
-      const waAltLink = document.getElementById('whatsapp-alt-link');
 
       const ORGANISERS = {
         '919925012706': { name: 'Jaina Mistry', display: '+91 99250 12706', phone: '919925012706' },
@@ -3334,28 +3899,36 @@
         errAge.textContent = '';
         errPhone.textContent = '';
 
-        let valid = true;
-        if (!parentName) { errParent.textContent = "Please enter parent's name."; valid = false; }
-        if (!childName) { errChild.textContent = "Please enter child's name."; valid = false; }
+        let firstInvalidEl = null;
+        if (!parentName) {
+          errParent.textContent = "Please enter parent's name.";
+          firstInvalidEl = firstInvalidEl || document.getElementById('parent-name');
+        }
+        if (!childName) {
+          errChild.textContent = "Please enter child's name.";
+          firstInvalidEl = firstInvalidEl || document.getElementById('child-name');
+        }
 
         const ageNum = Number(childAgeRaw);
         if (!childAgeRaw || isNaN(ageNum) || ageNum < 8 || ageNum > 15) {
           errAge.textContent = 'Workshop is for ages 8–15 years.';
-          valid = false;
+          firstInvalidEl = firstInvalidEl || document.getElementById('child-age');
         }
 
         const cleanedPhone = cleanIndianPhone(contactRaw);
         if (!/^[6-9]\d{9}$/.test(cleanedPhone)) {
           errPhone.textContent = 'Enter a valid 10-digit Indian mobile number.';
-          valid = false;
+          firstInvalidEl = firstInvalidEl || document.getElementById('contact-number');
         }
 
-        if (!valid) return;
+        if (firstInvalidEl) {
+          firstInvalidEl.focus({ preventScroll: true });
+          firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast('Please check the highlighted fields.');
+          return;
+        }
 
         const chosenHost = ORGANISERS[selectedPhone] || ORGANISERS['919925012706'];
-        const otherPhone = selectedPhone === '919925012706' ? '919714480089' : '919925012706';
-        const otherHost = ORGANISERS[otherPhone];
-
         const totalFee = childQty * FEE_PER_CHILD;
         const formattedContact = `+91 ${cleanedPhone.slice(0, 5)} ${cleanedPhone.slice(5)}`;
 
@@ -3370,21 +3943,21 @@
           (extraMsg ? `\nNotes: ${extraMsg}` : '') +
           `\n\nPlease confirm seat availability.`;
 
-        const altMessage = generatedMessage.replace(
-          `Hello ${chosenHost.name.split(' ')[0]}!`,
-          `Hello ${otherHost.name.split(' ')[0]}!`
-        );
+        const waUrl = `https://wa.me/${chosenHost.phone}?text=${encodeURIComponent(generatedMessage)}`;
 
         confirmMsgText.textContent = generatedMessage;
-        waSendLink.href = `https://wa.me/${chosenHost.phone}?text=${encodeURIComponent(generatedMessage)}`;
-        waSendLink.textContent = `Send Registration to ${chosenHost.name} on WhatsApp`;
-
-        waAltLink.href = `https://wa.me/${otherHost.phone}?text=${encodeURIComponent(altMessage)}`;
-        waAltLink.textContent = `Or send to ${otherHost.name} (${otherHost.display}) instead`;
+        waSendLink.href = waUrl;
+        waSendLink.textContent = `Open WhatsApp for ${chosenHost.name}`;
 
         regForm.style.display = 'none';
         regConfirm.style.display = 'block';
         regConfirm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        // Open WhatsApp immediately with pre-filled booking message
+        const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+        if (!opened) {
+          window.location.href = waUrl;
+        }
       });
 
       document.getElementById('edit-reg-btn').addEventListener('click', () => {
@@ -3416,6 +3989,14 @@
       document.addEventListener('click', (e) => {
         if (!waPopover.contains(e.target) && e.target !== waFloatBtn) {
           setWaOpen(false);
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopBackgroundMusic();
+        } else if (soundEnabled && audioCtx && audioCtx.state === 'running') {
+          startBackgroundMusic();
         }
       });
 
