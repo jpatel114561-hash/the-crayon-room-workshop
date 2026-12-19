@@ -1740,6 +1740,30 @@
     .mini-pill-btn:hover { transform: translateY(-1px); }
     .mini-pill-call { background: var(--espresso); color: var(--bg-cream); }
     .mini-pill-wa { background: #25D366; color: #0D3B1E; font-weight: 700; }
+    .mini-pill-ig {
+      background: linear-gradient(135deg, #F58529 0%, #DD2A7B 55%, #8134AF 100%);
+      color: var(--white);
+      font-weight: 700;
+      box-shadow: 0 8px 18px -6px rgba(221, 42, 123, 0.4);
+    }
+    .footer-insta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 251, 245, 0.1);
+      border: 1px solid rgba(255, 251, 245, 0.22);
+      color: var(--pastel-yellow);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .footer-insta-link:hover {
+      background: rgba(255, 251, 245, 0.18);
+      transform: translateY(-1px);
+    }
 
     /* ==========================================================================
        12. SECTION 9: FINAL CTA & FOOTER
@@ -2123,8 +2147,8 @@
     <section class="section section-paper" id="experiences">
       <div class="container">
         <div class="text-center reveal">
-          <span class="eyebrow">3 Hands-On Festive Sessions</span>
-          <h2 class="section-title">Discover the <span class="hand-accent">Art Experiences</span></h2>
+          <span class="eyebrow">Workshop Activities</span>
+          <h2 class="section-title">3 Fun <span class="hand-accent">Art Activities</span></h2>
           <p class="section-subtitle mx-auto">
             Three distinct mediums over two festive mornings — every artwork goes home with your child.
           </p>
@@ -2904,6 +2928,26 @@
               </div>
             </div>
 
+            <div class="contact-person-row">
+              <div>
+                <div style="font-weight:700; color:var(--espresso);">Instagram</div>
+                <div style="font-size:0.9rem; color:var(--ink-muted);">@the.crayon.room</div>
+              </div>
+              <a
+                href="https://www.instagram.com/the.crayon.room?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mini-pill-btn mini-pill-ig"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                Follow
+              </a>
+            </div>
+
             <div class="notice-box" style="margin-top:20px;">
               <strong>Workshop Timings:</strong> 25th – 26th December 2026 • 9:00 AM – 11:00 AM • Ages 8–15 • ₹950 per child (all materials included).
             </div>
@@ -2949,7 +2993,20 @@
           <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; color:var(--bg-cream); letter-spacing:0.05em;">
             THE.CRAYON.ROOM
           </div>
-          <div style="font-size:0.86rem; margin-top:4px;">Instagram: @the.crayon.room • Gotri, Vadodara</div>
+          <div style="font-size:0.86rem; margin-top:4px;">Gotri, Vadodara</div>
+          <a
+            href="https://www.instagram.com/the.crayon.room?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-insta-link"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            @the.crayon.room
+          </a>
         </div>
         <div class="footer-links">
           <a href="#experiences">Activities</a>
@@ -3268,30 +3325,58 @@
         87: 349.23, 93: 440.00
       };
 
+      function getAudioCtx() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return null;
+          audioCtx = new AudioContextClass();
+          audioCtx.addEventListener('statechange', () => {
+            if (audioCtx.state === 'running' && soundEnabled && !bgmPlaying) {
+              startBackgroundMusic();
+              removeAutoStartListeners();
+            }
+          });
+        }
+        return audioCtx;
+      }
+
+      // iOS Safari & Chrome unlock helper: plays a silent 1-sample buffer inside user gesture
+      function unlockAudioContext(ctx) {
+        try {
+          const buffer = ctx.createBuffer(1, 1, 22050);
+          const source = ctx.createBufferSource();
+          source.buffer = buffer;
+          source.connect(ctx.destination);
+          source.start(0);
+        } catch (err) {}
+      }
+
       function startBackgroundMusic() {
         if (!soundEnabled || bgmPlaying) return;
         const ctx = getAudioCtx();
-        if (!ctx || ctx.state === 'suspended') return;
+        if (!ctx) return;
 
         const dest = ensureBgmChain(ctx);
         bgmPlaying = true;
 
         function tickBgm() {
           if (!soundEnabled || !bgmPlaying) return;
-          const idx = bgmStep % BGM_MELODY.length;
-          const melFreq = BGM_MELODY[idx];
+          if (ctx.state === 'running') {
+            const idx = bgmStep % BGM_MELODY.length;
+            const melFreq = BGM_MELODY[idx];
 
-          if (BGM_CHORDS[idx]) {
-            playWarmChord(ctx, dest, BGM_CHORDS[idx], 3.1, 0.055);
+            if (BGM_CHORDS[idx]) {
+              playWarmChord(ctx, dest, BGM_CHORDS[idx], 3.1, 0.055);
+            }
+            if (BGM_HARP[idx]) {
+              playSweetBell(ctx, dest, BGM_HARP[idx], 1.1, 0.065);
+            }
+            if (melFreq) {
+              playSweetBell(ctx, dest, melFreq, 1.45, 0.16);
+            }
+            bgmStep++;
           }
-          if (BGM_HARP[idx]) {
-            playSweetBell(ctx, dest, BGM_HARP[idx], 1.1, 0.065);
-          }
-          if (melFreq) {
-            playSweetBell(ctx, dest, melFreq, 1.45, 0.16);
-          }
-
-          bgmStep++;
           bgmTimer = setTimeout(tickBgm, 275);
         }
 
@@ -3306,17 +3391,22 @@
         }
       }
 
-      // Automatically start cozy Christmas music when user scrolls or interacts
-      function tryAutoStartMusic() {
-        if (!soundEnabled || bgmPlaying) return;
+      // Start cozy Christmas music reliably on scroll, first tap, touch, or click
+      function tryAutoStartMusic(e) {
+        if (!soundEnabled) return;
+        if (e && e.target && e.target.closest && e.target.closest('#sound-toggle-btn')) return;
+
         const ctx = getAudioCtx();
         if (!ctx) return;
+
+        unlockAudioContext(ctx);
+
         if (ctx.state === 'running') {
           startBackgroundMusic();
           removeAutoStartListeners();
         } else {
           ctx.resume().then(() => {
-            if (ctx.state === 'running') {
+            if (soundEnabled && ctx.state === 'running') {
               startBackgroundMusic();
               removeAutoStartListeners();
             }
@@ -3325,18 +3415,22 @@
       }
 
       function removeAutoStartListeners() {
-        window.removeEventListener('scroll', tryAutoStartMusic);
-        window.removeEventListener('wheel', tryAutoStartMusic);
-        window.removeEventListener('touchstart', tryAutoStartMusic);
-        window.removeEventListener('pointerdown', tryAutoStartMusic);
-        window.removeEventListener('keydown', tryAutoStartMusic);
+        window.removeEventListener('scroll', tryAutoStartMusic, true);
+        window.removeEventListener('wheel', tryAutoStartMusic, true);
+        document.removeEventListener('touchstart', tryAutoStartMusic, true);
+        document.removeEventListener('touchend', tryAutoStartMusic, true);
+        document.removeEventListener('pointerdown', tryAutoStartMusic, true);
+        document.removeEventListener('click', tryAutoStartMusic, true);
+        document.removeEventListener('keydown', tryAutoStartMusic, true);
       }
 
-      window.addEventListener('scroll', tryAutoStartMusic, { passive: true });
-      window.addEventListener('wheel', tryAutoStartMusic, { passive: true });
-      window.addEventListener('touchstart', tryAutoStartMusic, { passive: true });
-      window.addEventListener('pointerdown', tryAutoStartMusic, { passive: true });
-      window.addEventListener('keydown', tryAutoStartMusic);
+      window.addEventListener('scroll', tryAutoStartMusic, { capture: true, passive: true });
+      window.addEventListener('wheel', tryAutoStartMusic, { capture: true, passive: true });
+      document.addEventListener('touchstart', tryAutoStartMusic, { capture: true, passive: true });
+      document.addEventListener('touchend', tryAutoStartMusic, { capture: true, passive: true });
+      document.addEventListener('pointerdown', tryAutoStartMusic, { capture: true, passive: true });
+      document.addEventListener('click', tryAutoStartMusic, { capture: true, passive: true });
+      document.addEventListener('keydown', tryAutoStartMusic, { capture: true });
 
       if (soundToggleBtn) {
         soundToggleBtn.addEventListener('click', (e) => {
@@ -3347,26 +3441,18 @@
           soundIconOn.style.display = soundEnabled ? 'block' : 'none';
           soundIconOff.style.display = soundEnabled ? 'none' : 'block';
           if (soundEnabled) {
-            startBackgroundMusic();
+            const ctx = getAudioCtx();
+            if (ctx) {
+              unlockAudioContext(ctx);
+              ctx.resume().then(() => startBackgroundMusic()).catch(() => {});
+            }
+            removeAutoStartListeners();
             showToast('Christmas music & sounds ON');
           } else {
             stopBackgroundMusic();
             showToast('Music & sounds muted');
           }
         });
-      }
-
-      function getAudioCtx() {
-        if (!soundEnabled) return null;
-        if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return null;
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        return audioCtx;
       }
 
       // Snappy watercolour bloop for Hero backdrop tap
