@@ -663,17 +663,55 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.25rem, 7vw, 4.4rem);
+      font-size: clamp(2.65rem, 8.2vw, 5.1rem);
       font-weight: 800;
-      line-height: 1.08;
+      line-height: 1.02;
       color: var(--espresso);
-      letter-spacing: -0.025em;
-      margin-bottom: 18px;
+      letter-spacing: -0.032em;
+      margin: 0 auto 20px;
+      text-wrap: balance;
+      font-variation-settings: "SOFT" 50, "WONK" 1;
     }
 
-    .hero-title .highlight-word {
+    .hero-title-top {
+      display: inline-block;
+      position: relative;
       color: var(--cranberry);
       font-style: italic;
+      font-weight: 700;
+      padding: 0 6px;
+      z-index: 1;
+    }
+
+    .hero-title-top::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 0.08em;
+      height: 0.28em;
+      background: linear-gradient(90deg, rgba(248, 223, 139, 0.85) 0%, rgba(246, 184, 200, 0.78) 100%);
+      border-radius: 999px;
+      transform: rotate(-1.2deg);
+      z-index: -1;
+    }
+
+    .hero-title-bottom {
+      display: block;
+      margin-top: 4px;
+      color: var(--espresso);
+      font-style: normal;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-hand);
+      font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 12px;
+      line-height: 1.2;
     }
 
     .hero-desc {
@@ -2091,11 +2129,14 @@
         </div>
 
         <h1 class="hero-title">
-          A Little <span class="highlight-word">Christmas Magic</span>, A Lot of Creativity!
+          <span class="hero-title-top">Christmas</span>
+          <span class="hero-title-bottom">Art Workshop</span>
         </h1>
 
+        <p class="hero-tagline">A Little Christmas Magic, A Lot of Creativity!</p>
+
         <p class="hero-desc">
-          A joyful two-day hands-on Christmas Art Workshop in Gotri, Vadodara — where young artists paint, imagine, and take home festive handcrafted keepsakes.
+          Two joyful mornings of hands-on painting in Gotri, Vadodara — where young artists create and take home festive handcrafted keepsakes.
         </p>
 
         <div class="poster-info-strip">
